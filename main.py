@@ -22,10 +22,10 @@ else:
     print("Étudiant enregistré avec succès.")
 
 
-    if etudiant_enregistre:
-     print("\n===== RESUME =====")
-        print(f"Matricule : {matricule}")
-        print(f"Nom       : {nom}")
-        print(f"Prénom    : {prenom}")
-        print(f"Age       : {age} ans")
-        print(f"Filière   : {filiere}")
+if etudiant_enregistre:
+    print("\n===== RESUME =====")
+    print(f"Matricule : {matricule}")
+    print(f"Nom       : {nom}")
+    print(f"Prénom    : {prenom}")
+    print(f"Age       : {age} ans")
+    print(f"Filière   : {filiere}")
