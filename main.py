@@ -29,3 +29,25 @@ if etudiant_enregistre:
     print(f"Prénom    : {prenom}")
     print(f"Age       : {age} ans")
     print(f"Filière   : {filiere}")
+
+choix = ""
+while choix != "7":
+    print("\n" + "=" * 40)
+    print(" GESTION DES ETUDIANTS")
+    print("=" * 40)
+    print("1. Ajouter un étudiant")
+    print("2. Afficher les étudiants")
+    print("3. Rechercher un étudiant")
+    print("4. Enregistrer les notes")
+    print("5. Afficher le bulletin d'un étudiant")
+    print("6. Afficher les statistiques")
+    print("7. Quitter")
+    print("=" * 40)
+    choix = input("Votre choix : ").strip()
+
+    if choix == "7":
+        print("Au revoir !")
+    elif choix in ("1", "2", "3", "4", "5", "6"):
+        print("Fonctionnalité bientôt disponible.")
+    else:
+        print("Choix invalide.")
