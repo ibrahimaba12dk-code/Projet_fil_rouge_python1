@@ -29,6 +29,15 @@ if etudiant_enregistre:
     print(f"Prénom    : {prenom}")
     print(f"Age       : {age} ans")
     print(f"Filière   : {filiere}")
+    # Partie 3 : dictionnaire
+    etudiant = {
+        "matricule": matricule,
+        "nom": nom,
+        "prenom": prenom,
+        "age": age,
+        "filiere": filiere
+    }
+    print(etudiant)
 
 choix = ""
 while choix != "7":
