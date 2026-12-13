@@ -1,11 +1,11 @@
 # Application de gestion des étudiants
-étudiants = []
+etudiants = []
 # Partie 4 : tuple des filieres
 FILIERES = ("GELO", "SRT", "DevWeb")
 print("Filieres existantes :")
 for f in FILIERES:
     print("-", f)
-    print("Nombre de filieres :", len(FILIERES))
+print("Nombre de filieres :", len(FILIERES))
 matricule_existant = "ETU000"  # matricule de test
 etudiant_enregistre = False
 
@@ -47,9 +47,9 @@ if etudiant_enregistre:
         "filiere": filiere
     }
     print(etudiant)
-    étudiants.append(etudiant)
-    print ("liste des etudiants :",étudiants)
-
+    # Partie 5 : liste
+    etudiants.append(etudiant)
+    print("Liste des etudiants :", etudiants)
 
 choix = ""
 while choix != "7":
@@ -68,12 +68,50 @@ while choix != "7":
 
     if choix == "7":
         print("Au revoir !")
-    elif choix in ("1", "2", "3", "4", "5", "6"):
+
+    elif choix == "1":
+        m = input("Matricule : ").strip().upper()
+        n = input("Nom : ").strip().upper()
+        p = input("Prenom : ").strip().title()
+        a = input("Age : ").strip()
+        f = input("Filiere : ").strip()
+        existe = False
+        for e in etudiants:
+            if e["matricule"] == m:
+                existe = True
+        if m == "" or existe or not a.isdigit() or int(a) < 16 or f not in FILIERES:
+            print("Erreur : informations invalides ou matricule existant.")
+        else:
+            etudiants.append({"matricule": m, "nom": n, "prenom": p, "age": int(a), "filiere": f})
+            print("Etudiant ajoute.")
+
+    elif choix == "2":
+        for i in range(len(etudiants)):
+            print(i, etudiants[i])
+        print("Total :", len(etudiants))
+        indice = input("Indice a afficher (Entree pour passer) : ")
+        if indice.isdigit() and int(indice) < len(etudiants):
+            print(etudiants[int(indice)])
+        if input("Trier par nom ? (o/n) : ") == "o":
+            for i in range(len(etudiants) - 1):
+                for j in range(len(etudiants) - 1 - i):
+                    if etudiants[j]["nom"] > etudiants[j + 1]["nom"]:
+                        etudiants[j], etudiants[j + 1] = etudiants[j + 1], etudiants[j]
+            print(etudiants)
+
+    elif choix == "3":
+        m = input("Matricule : ").strip().upper()
+        trouve = None
+        for e in etudiants:
+            if e["matricule"] == m:
+                trouve = e
+        if trouve in etudiants:
+            print("Il appartient a la liste :", trouve)
+        else:
+            print("Etudiant introuvable.")
+
+    elif choix in ("4", "5", "6"):
         print("Fonctionnalité bientôt disponible.")
+
     else:
         print("Choix invalide.")
-        print("Filieres existantes :")
-    for f in FILIERES:
-        print("-", f)
-        print("Nombre de filieres :", len(FILIERES))
-    
