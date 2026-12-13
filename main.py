@@ -1,4 +1,6 @@
 # Application de gestion des étudiants
+# Partie 4 : tuple des filieres
+FILIERES = ("GELO", "SRT", "DevWeb")
 matricule_existant = "ETU000"  # matricule de test
 etudiant_enregistre = False
 
