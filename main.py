@@ -62,3 +62,7 @@ while choix != "7":
         print("Fonctionnalité bientôt disponible.")
     else:
         print("Choix invalide.")
+        print("Filieres existantes :")
+    for f in FILIERES:
+        print("-", f)
+        print("Nombre de filieres :", len(FILIERES))
