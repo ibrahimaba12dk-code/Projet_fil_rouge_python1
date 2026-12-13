@@ -18,6 +18,8 @@ elif not age_saisi.isdigit():
     print("Erreur : l'âge doit être un nombre entier.")
 elif int(age_saisi) < 16:
     print("Erreur : l'âge doit être au moins 16 ans.")
+elif filiere not in FILIERES:
+    print("Erreur : filiere inconnue (GELO, SRT ou DevWeb).")
 else:
     age = int(age_saisi)
     etudiant_enregistre = True
@@ -66,3 +68,4 @@ while choix != "7":
     for f in FILIERES:
         print("-", f)
         print("Nombre de filieres :", len(FILIERES))
+    
