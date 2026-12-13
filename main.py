@@ -1,6 +1,11 @@
 # Application de gestion des étudiants
+étudiants = []
 # Partie 4 : tuple des filieres
 FILIERES = ("GELO", "SRT", "DevWeb")
+print("Filieres existantes :")
+for f in FILIERES:
+    print("-", f)
+    print("Nombre de filieres :", len(FILIERES))
 matricule_existant = "ETU000"  # matricule de test
 etudiant_enregistre = False
 
@@ -42,6 +47,9 @@ if etudiant_enregistre:
         "filiere": filiere
     }
     print(etudiant)
+    étudiants.append(etudiant)
+    print ("liste des etudiants :",étudiants)
+
 
 choix = ""
 while choix != "7":
